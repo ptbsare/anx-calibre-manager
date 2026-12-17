@@ -10,12 +10,13 @@ from contextlib import closing
 import config_manager
 from utils.auth import get_calibre_auth
 from utils.text import safe_title, safe_author
-from utils.decorators import maintainer_required_api
+from utils.decorators import login_required_api, maintainer_required_api
 from utils.activity_logger import log_activity, ActivityType
 
 calibre_bp = Blueprint('calibre', __name__, url_prefix='/api')
 
 @calibre_bp.route('/upload_to_calibre', methods=['POST'])
+@login_required_api
 def upload_to_calibre_api():
     # Permission check for normal users
     if config_manager.config.get('DISABLE_NORMAL_USER_UPLOAD') and g.user.role == 'user':
